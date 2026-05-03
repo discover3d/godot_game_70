@@ -1,0 +1,61 @@
+{
+  "suites": [
+    {
+      "name": "Generator Strategy Suite",
+      "path": "res://name_generator/tests/test_generator_strategy.gd"
+    },
+    {
+      "name": "Hybrid Strategy Suite",
+      "path": "res://name_generator/tests/test_hybrid_strategy.gd"
+    },
+    {
+      "name": "Debug RNG Suite",
+      "path": "res://name_generator/tests/test_debug_rng.gd"
+    },
+    {
+      "name": "RNG Processor Suite",
+      "path": "res://name_generator/tests/test_rng_processor.gd"
+    },
+    {
+      "name": "RNG Processor Headless Suite",
+      "path": "res://tests/test_rng_processor_headless.gd"
+    },
+    {
+      "name": "Name Generator Diagnostic",
+      "path": "res://tests/diagnostics/name_generator_diagnostic.gd",
+      "id": "name_generator"
+    },
+    {
+      "name": "RNG Stream Router Diagnostic",
+      "path": "res://tests/diagnostics/rng_stream_router_diagnostic.gd"
+    },
+    {
+      "name": "Name Generator RNG Manager Diagnostic",
+      "path": "res://tests/diagnostics/name_generator_rng_manager_diagnostic.gd",
+      "id": "ng_rng_manager"
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "utils_array_utils",
+      "path": "res://tests/diagnostics/utils_array_utils_diagnostic.gd"
+
+    },
+    {
+      "id": "deterministic_array_utils",
+      "path": "res://tests/diagnostics/deterministic_array_utils_diagnostic.gd"
+
+
+    },
+    {
+      "id": "wordlist_strategy",
+      "path": "res://tests/diagnostics/wordlist_strategy_diagnostic.gd"
+
+    },
+    {
+      "id": "syllable_chain_strategy",
+      "path": "res://tests/diagnostics/syllable_chain_strategy_diagnostic.gd"
+
+    }
+  ]
+}

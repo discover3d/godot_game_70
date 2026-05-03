@@ -1,0 +1,41 @@
+[gd_scene load_steps=3 format=3 uid="uid://b2y7mlqqsyeke"]
+
+[ext_resource type="Script" uid="uid://cmbya0p528dj8" path="res://scripts/CoinArea.gd" id="1_area"]
+[ext_resource type="PackedScene" uid="uid://rovmnamxoir" path="res://scenes/Coin.tscn" id="2_coin"]
+
+[node name="CoinArea" type="Node2D"]
+script = ExtResource("1_area")
+
+[node name="AreaBounds" type="ReferenceRect" parent="."]
+z_index = -1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -200.0
+offset_right = 250.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+border_color = Color(1, 1, 0, 0.8)
+border_width = 3.0
+
+[node name="CoinsContainer" type="Node2D" parent="."]
+
+[node name="Coin1" parent="CoinsContainer" instance=ExtResource("2_coin")]
+position = Vector2(-100, -50)
+
+[node name="Coin2" parent="CoinsContainer" instance=ExtResource("2_coin")]
+position = Vector2(0, -50)
+
+[node name="Coin3" parent="CoinsContainer" instance=ExtResource("2_coin")]
+position = Vector2(100, -50)
+
+[node name="Coin4" parent="CoinsContainer" instance=ExtResource("2_coin")]
+position = Vector2(-50, 50)
+
+[node name="Coin5" parent="CoinsContainer" instance=ExtResource("2_coin")]
+position = Vector2(50, 50)

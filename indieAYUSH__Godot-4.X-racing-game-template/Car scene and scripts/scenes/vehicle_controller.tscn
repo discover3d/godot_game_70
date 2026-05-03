@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://ots16mtwtvjf"]
+
+[ext_resource type="Script" uid="uid://cbbtaljxptwmh" path="res://Car scene and scripts/scripts/vehicle_controller.gd" id="1_m82fm"]
+
+[node name="vehicle_controller" type="VehicleBody3D"]
+script = ExtResource("1_m82fm")
+
+[node name="cam" type="Node3D" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="cam"]

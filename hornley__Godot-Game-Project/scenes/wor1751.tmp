@@ -1,0 +1,78 @@
+[gd_scene load_steps=12 format=3 uid="uid://cry38361o1fwh"]
+
+[ext_resource type="Texture2D" uid="uid://u2qo55pk43q2" path="res://assets/worm.png" id="1_42ija"]
+[ext_resource type="Script" path="res://scripts/worm.gd" id="1_k7vlr"]
+[ext_resource type="PackedScene" uid="uid://dik24ciimksbw" path="res://scenes/player_detection.tscn" id="3_gispp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kqvjv"]
+atlas = ExtResource("1_42ija")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dpdc0"]
+atlas = ExtResource("1_42ija")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2kyij"]
+atlas = ExtResource("1_42ija")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kumxo"]
+atlas = ExtResource("1_42ija")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sp016"]
+atlas = ExtResource("1_42ija")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qvgn7"]
+atlas = ExtResource("1_42ija")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bj37d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kqvjv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dpdc0")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2kyij")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kumxo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sp016")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qvgn7")
+}],
+"loop": true,
+"name": &"moving",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hex7j"]
+size = Vector2(16, 4)
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+script = ExtResource("1_k7vlr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+rotation = 1.5708
+sprite_frames = SubResource("SpriteFrames_bj37d")
+animation = &"moving"
+autoplay = "idle"
+frame_progress = 0.215768
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_hex7j")
+
+[node name="PlayerDetection" parent="." instance=ExtResource("3_gispp")]

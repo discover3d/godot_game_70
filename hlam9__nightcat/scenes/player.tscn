@@ -1,0 +1,94 @@
+[gd_scene load_steps=11 format=3 uid="uid://ds6voxsvh6vg0"]
+
+[ext_resource type="Script" path="res://scripts/Player2.cs" id="1_aejhm"]
+[ext_resource type="Texture2D" uid="uid://do20dv0xqtw6x" path="res://assets/Meow Knight/Meow-Knight_Idle.png" id="2_0weap"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ta24"]
+atlas = ExtResource("2_0weap")
+region = Rect2(0, 125, 16, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_quaa7"]
+atlas = ExtResource("2_0weap")
+region = Rect2(0, 100, 16, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fcrwu"]
+atlas = ExtResource("2_0weap")
+region = Rect2(0, 75, 16, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2b0l0"]
+atlas = ExtResource("2_0weap")
+region = Rect2(0, 50, 16, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vy8ji"]
+atlas = ExtResource("2_0weap")
+region = Rect2(0, 25, 16, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r203f"]
+atlas = ExtResource("2_0weap")
+region = Rect2(0, 0, 16, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0wx38"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ta24")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_quaa7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fcrwu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2b0l0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vy8ji")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r203f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vy8ji")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2b0l0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fcrwu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_quaa7")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"run",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5txms"]
+radius = 3.16228
+
+[node name="Player" type="Node2D"]
+script = ExtResource("1_aejhm")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+scale = Vector2(5, 5)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="StaticBody2D"]
+sprite_frames = SubResource("SpriteFrames_0wx38")
+animation = &"run"
+autoplay = "idle"
+
+[node name="Camera2D" type="Camera2D" parent="StaticBody2D/AnimatedSprite2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+visible = false
+position = Vector2(0, 3)
+shape = SubResource("CircleShape2D_5txms")
+
+[node name="Timer" type="Timer" parent="StaticBody2D"]

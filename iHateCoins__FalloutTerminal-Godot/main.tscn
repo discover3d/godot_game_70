@@ -1,0 +1,175 @@
+[gd_scene load_steps=4 format=3 uid="uid://cyxsfnfjuuxye"]
+
+[ext_resource type="Script" uid="uid://mqj57opqic4w" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://lk8xgiohcnfm" path="res://player.gd" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://07cfynwjk623" path="res://stats_panel.gd" id="3_h2yge"]
+
+[node name="MainUI" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_0xm2m")
+
+[node name="Main Horizontal Split" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Left Panel" type="VBoxContainer" parent="Main Horizontal Split"]
+layout_mode = 2
+script = ExtResource("2_0xm2m")
+
+[node name="Player Details" type="Panel" parent="Main Horizontal Split/Left Panel"]
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("3_h2yge")
+
+[node name="NameLevel" type="RichTextLabel" parent="Main Horizontal Split/Left Panel/Player Details"]
+layout_mode = 0
+offset_left = 37.0
+offset_top = 90.0
+offset_right = 411.0
+offset_bottom = 130.0
+text = "Vault Dweller - Level 1"
+
+[node name="ExpBar" type="ProgressBar" parent="Main Horizontal Split/Left Panel/Player Details"]
+layout_mode = 2
+offset_left = 40.0
+offset_top = 32.0
+offset_right = 210.0
+offset_bottom = 59.0
+show_percentage = false
+
+[node name="HP" type="RichTextLabel" parent="Main Horizontal Split/Left Panel/Player Details"]
+layout_mode = 2
+offset_left = 16.0
+offset_right = 47.0
+offset_bottom = 23.0
+bbcode_enabled = true
+text = "HP"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="AP" type="RichTextLabel" parent="Main Horizontal Split/Left Panel/Player Details"]
+layout_mode = 2
+offset_left = 16.0
+offset_top = 64.0
+offset_right = 43.0
+offset_bottom = 87.0
+bbcode_enabled = true
+text = "AP"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="EXP" type="RichTextLabel" parent="Main Horizontal Split/Left Panel/Player Details"]
+layout_mode = 2
+offset_left = 8.0
+offset_top = 32.0
+offset_right = 38.0
+offset_bottom = 55.0
+bbcode_enabled = true
+text = "EXP"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="HPBar" type="ProgressBar" parent="Main Horizontal Split/Left Panel/Player Details"]
+layout_mode = 2
+offset_left = 40.0
+offset_right = 208.0
+offset_bottom = 27.0
+show_percentage = false
+
+[node name="APBar" type="ProgressBar" parent="Main Horizontal Split/Left Panel/Player Details"]
+layout_mode = 2
+offset_left = 40.0
+offset_top = 64.0
+offset_right = 207.0
+offset_bottom = 91.0
+show_percentage = false
+
+[node name="Info" type="RichTextLabel" parent="Main Horizontal Split/Left Panel/Player Details"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 92.0
+offset_right = 215.0
+offset_bottom = 132.0
+bbcode_enabled = true
+fit_content = true
+
+[node name="derivedstatsbox" type="VBoxContainer" parent="Main Horizontal Split/Left Panel/Player Details"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 130.0
+offset_right = 277.0
+offset_bottom = 481.0
+
+[node name="dodge" type="RichTextLabel" parent="Main Horizontal Split/Left Panel/Player Details/derivedstatsbox"]
+layout_mode = 2
+bbcode_enabled = true
+text = "Loading"
+fit_content = true
+
+[node name="rhit" type="RichTextLabel" parent="Main Horizontal Split/Left Panel/Player Details/derivedstatsbox"]
+layout_mode = 2
+text = "Loading"
+fit_content = true
+
+[node name="mhit" type="RichTextLabel" parent="Main Horizontal Split/Left Panel/Player Details/derivedstatsbox"]
+layout_mode = 2
+text = "Loading"
+fit_content = true
+
+[node name="mdam" type="RichTextLabel" parent="Main Horizontal Split/Left Panel/Player Details/derivedstatsbox"]
+layout_mode = 2
+text = "Loading"
+fit_content = true
+
+[node name="crit" type="RichTextLabel" parent="Main Horizontal Split/Left Panel/Player Details/derivedstatsbox"]
+layout_mode = 2
+text = "Loading"
+fit_content = true
+
+[node name="expm" type="RichTextLabel" parent="Main Horizontal Split/Left Panel/Player Details/derivedstatsbox"]
+layout_mode = 2
+fit_content = true
+
+[node name="weight" type="RichTextLabel" parent="Main Horizontal Split/Left Panel/Player Details/derivedstatsbox"]
+layout_mode = 2
+text = "Loading"
+fit_content = true
+
+[node name="Interface buttons" type="HBoxContainer" parent="Main Horizontal Split/Left Panel"]
+layout_mode = 2
+
+[node name="Dynamic Panel" type="Panel" parent="Main Horizontal Split/Left Panel"]
+layout_mode = 2
+
+[node name="Right Panel" type="Panel" parent="Main Horizontal Split"]
+layout_mode = 2
+
+[node name="Text Input" type="LineEdit" parent="Main Horizontal Split/Right Panel"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 740.0
+offset_top = 576.0
+offset_right = 1140.0
+offset_bottom = 607.0
+grow_horizontal = 0
+grow_vertical = 0
+placeholder_text = "input text here..."
+expand_to_text_length = true
+
+[node name="Text Log" type="Panel" parent="Main Horizontal Split/Right Panel"]
+layout_mode = 2
+offset_left = -4.0
+offset_top = 8.0
+offset_right = -4.0
+offset_bottom = 8.0

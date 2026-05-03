@@ -1,0 +1,60 @@
+[gd_scene load_steps=6 format=3 uid="uid://dlxqg0p5r28vd"]
+
+[ext_resource type="PackedScene" uid="uid://ots16mtwtvjf" path="res://Car scene and scripts/scenes/vehicle_controller.tscn" id="1_k5vyd"]
+[ext_resource type="Material" uid="uid://jm4tiq4lln34" path="res://black.tres" id="1_r6shs"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_k5vyd"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_r6shs"]
+sky_material = SubResource("ProceduralSkyMaterial_k5vyd")
+
+[sub_resource type="Environment" id="Environment_erjnx"]
+background_mode = 2
+sky = SubResource("Sky_r6shs")
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="Demo_scene" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_erjnx")
+
+[node name="base" type="Node3D" parent="."]
+
+[node name="base" type="CSGCombiner3D" parent="base"]
+use_collision = true
+
+[node name="floor" type="CSGBox3D" parent="base/base"]
+size = Vector3(100, 1, 100)
+material = ExtResource("1_r6shs")
+
+[node name="boundary" type="CSGBox3D" parent="base/base"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.5, 3, 0)
+size = Vector3(1, 6, 100)
+material = ExtResource("1_r6shs")
+
+[node name="boundary2" type="CSGBox3D" parent="base/base"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.5, 3, 0)
+size = Vector3(1, 6, 100)
+material = ExtResource("1_r6shs")
+
+[node name="boundary3" type="CSGBox3D" parent="base/base"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 49.5)
+size = Vector3(100, 6, 1)
+material = ExtResource("1_r6shs")
+
+[node name="boundary4" type="CSGBox3D" parent="base/base"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -49.5)
+size = Vector3(100, 6, 1)
+material = ExtResource("1_r6shs")
+
+[node name="car" type="Node3D" parent="."]
+
+[node name="vehicle_controller" parent="car" instance=ExtResource("1_k5vyd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.84297, 0)

@@ -1,0 +1,54 @@
+[gd_scene load_steps=11 format=3 uid="uid://47t0wh6a6w6x"]
+
+[ext_resource type="Script" path="res://scripts/Mob.cs" id="1_g6d0w"]
+[ext_resource type="Texture2D" uid="uid://x6cr3nwo1gu" path="res://assets/mob/greenSlime_move/0.png" id="2_qgaec"]
+[ext_resource type="Texture2D" uid="uid://b8ig86sj7s20m" path="res://assets/mob/greenSlime_move/1.png" id="3_qpufy"]
+[ext_resource type="Texture2D" uid="uid://bhjgirx3gx3js" path="res://assets/mob/greenSlime_move/2.png" id="4_4p2xu"]
+[ext_resource type="Texture2D" uid="uid://c8rlt5ysl1036" path="res://assets/mob/greenSlime_move/3.png" id="5_sre4g"]
+[ext_resource type="Texture2D" uid="uid://e6wn3vg011ul" path="res://assets/mob/greenSlime_move/4.png" id="6_djfwh"]
+[ext_resource type="Texture2D" uid="uid://c455w8xtfftix" path="res://assets/mob/greenSlime_move/5.png" id="7_mbl0p"]
+[ext_resource type="Texture2D" uid="uid://d0na7ij80o733" path="res://assets/mob/greenSlime_move/6.png" id="8_5xixr"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vwcvc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_qgaec")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_qpufy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_4p2xu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_sre4g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_djfwh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_mbl0p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_5xixr")
+}],
+"loop": true,
+"name": &"move",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qcnj8"]
+radius = 6.08276
+
+[node name="Mob" type="CharacterBody2D" groups=["enemy"]]
+motion_mode = 1
+script = ExtResource("1_g6d0w")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_vwcvc")
+animation = &"move"
+autoplay = "move"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_qcnj8")

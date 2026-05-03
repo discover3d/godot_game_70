@@ -1,0 +1,43 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+config_version=5
+
+[application]
+config/name="New Game Project"
+config/features=PackedStringArray("4.4", "Forward Plus")
+config/icon="res://icon.svg"
+
+
+[global_script_classes]
+global_script_classes=[{ "base": "Resource", "class": "WordListResource", "language": "GDScript", "path": "res://name_generator/resources/WordListResource.gd" }]
+
+[global_script_class_icons]
+WordListResource=""
+
+[filesystem]
+imported_folders=PackedStringArray(
+        "res://data",
+        "res://data/markov_models",
+        "res://data/syllable_sets",
+        "res://data/wordlists",
+        "res://data/objects",
+        "res://data/people",
+        "res://name_generator/resources",
+        "res://name_generator/strategies",
+        "res://name_generator/utils",
+        "res://name_generator/tools",
+        "res://name_generator/tests",
+        "res://tests",
+        "res://tests/test_assets"
+)
+
+
+[autoload]
+RNGManager="*res://name_generator/RNGManager.gd"
+NameGenerator="*res://name_generator/NameGenerator.gd"
+RNGProcessor="*res://name_generator/RNGProcessor.gd"
